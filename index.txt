@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Canva Pro Team</title>
+
+  <!-- ✅ AdExtra Ads Script -->
+  <script async src="https://partner.adextra.io/jt/b8ff06c25661bc512431567006aa5d8864e987c8.js"></script>
+
+  <style>
+    :root {
+      --primary: #6200ea;
+      --secondary: #03dac5;
+      --light: #ffffff;
+      --dark: #121212;
+      --card-bg: #1f1f1f;
+    }
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+    body {
+      background: linear-gradient(135deg, var(--dark), #1a1a2e);
+      color: var(--light);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      width: 100%; max-width: 500px; background: var(--card-bg); border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); overflow: hidden; padding-bottom: 20px;
+    }
+    .header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      padding: 25px 20px; text-align: center;
+    }
+    .header h1 {font-size: 30px;}
+    .author {margin-top: 10px; font-size: 13px;}
+    .content {padding: 25px;}
+
+    /* Progress Bar with 3 Steps */
+    .progress-container {
+      width: 100%; background: #333; border-radius: 12px; margin-bottom: 25px;
+      overflow: hidden; height: 30px; display: flex; border: 1px solid #555;
+    }
+    .step-inner {display: flex; width: 100%; height: 100%;}
+    .step-box {
+      flex: 1; text-align: center; line-height: 30px; font-size: 14px; font-weight: bold;
+      color: white; background-color: #444; transition: background 0.3s ease-in-out;
+    }
+    .step-box.done-1 { background-color: red; }
+    .step-box.done-2 { background-color: orange; }
+    .step-box.done-3 { background-color: limegreen; }
+
+    .buttons {display: flex; flex-direction: column; gap: 15px;}
+    .btn-3d {
+      padding: 16px 20px; border: none; border-radius: 15px; font-size: 16px; font-weight: bold;
+      cursor: pointer; color: var(--light); background: var(--primary);
+      transition: transform 0.2s ease, background 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+    .btn-3d:hover {transform: translateY(-2px);}    
+    .btn-small {padding: 10px 15px; font-size: 14px;}
+    .ad-notification {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.8); color: var(--light); padding: 15px 30px;
+      border-radius: 10px; z-index: 1000; display: none;
+    }
+    /* ✅ AdExtra Block Styling */
+    #b8ff06c25661bc512431567006aa5d8864e987c8 {
+      margin: 15px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="ad-notification" id="ad-notification"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>Canva Pro Team</h1>
+      <p class="author">
+        📢 After watching 3 ads, the Canva Pro button will be unlocked. Then click again to open Canva Pro.
+      </p>
+    </div>
+
+    <div class="content">
+      <!-- Progress with 3 Steps -->
+      <div class="progress-container">
+        <div class="step-inner">
+          <div class="step-box" id="step1">Step 1</div>
+          <div class="step-box" id="step2">Step 2</div>
+          <div class="step-box" id="step3">Step 3</div>
+        </div>
+      </div>
+
+      <!-- ✅ AdExtra Block -->
+      <div id="b8ff06c25661bc512431567006aa5d8864e987c8"></div>
+
+      <div class="buttons">
+        <button class="btn-3d" id="canva-pro-btn" onclick="handleClick()">🔒 Watch Ads to Unlock Canva Pro</button>
+        <button class="btn-3d btn-small" onclick="window.open('https://t.me/+degfJyrRbIc1YzVl', '_blank')">Join Channel</button>
+        <button class="btn-3d btn-small" onclick="window.open('https://t.me/OKSearch?start=6694449615', '_blank')">Find Canva Pro</button>
+        
+        <p style="text-align: center; font-size: 13px; margin-top: 20px;">
+          <a href="https://t.me/CanvaPr0Free/1756" target="_blank" style="color: var(--secondary); text-decoration: none;">How to join Canva Pro team</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let adCount = 0;
+    let adsCompleted = false;
+
+    function handleClick() {
+      const button = document.getElementById('canva-pro-btn');
+      if (adsCompleted) {
+        window.open(
+          'https://www.canva.com/brand/join?token=Y7Tx0_FEzhV-Mw_AsPxW6A&brandingVariant=edu&referrer=team-invite',
+          '_blank'
+        );
+        return;
+      }
+      showAds();
+    }
+
+    function showAds() {
+      const button = document.getElementById('canva-pro-btn');
+      let countdown = 3;
+
+      button.disabled = true;
+      button.style.background = 'gray';
+
+      const countdownInterval = setInterval(() => {
+        button.textContent = `Please wait... ${countdown} sec`;
+        countdown--;
+        if (countdown < 1) {
+          clearInterval(countdownInterval);
+          showAd();
+        }
+      }, 1000);
+    }
+
+    function showAd() {
+      const button = document.getElementById('canva-pro-btn');
+      // ✅ Show AdExtra Ad (simulate completion after delay)
+      showAdNotification("Showing Ad...");
+      setTimeout(() => {
+        adCount++;
+        updateSteps();
+        if (adCount >= 3) {
+          adsCompleted = true;
+          button.textContent = "🎉 Click to Open Canva Pro";
+          button.style.background = "green";
+          button.disabled = false;
+          showAdNotification("✅ All ads completed! Canva Pro unlocked.");
+        } else {
+          resetButton();
+          showAdNotification(`✅ Ad ${adCount} completed`);
+        }
+      }, 4000); // 4 sec simulate ad watching
+    }
+
+    function updateSteps() {
+      if (adCount >= 1) document.getElementById('step1').classList.add('done-1');
+      if (adCount >= 2) document.getElementById('step2').classList.add('done-2');
+      if (adCount >= 3) document.getElementById('step3').classList.add('done-3');
+    }
+
+    function resetButton() {
+      const button = document.getElementById('canva-pro-btn');
+      setTimeout(() => {
+        button.textContent = "🔒 Watch Ads to Unlock Canva Pro";
+        button.disabled = false;
+        button.style.background = "var(--primary)";
+      }, 500);
+    }
+
+    function showAdNotification(message) {
+      const el = document.getElementById('ad-notification');
+      el.textContent = message;
+      el.style.display = 'block';
+      setTimeout(() => {
+        el.style.display = 'none';
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
